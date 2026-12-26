@@ -1,0 +1,8 @@
+{
+  "id": "clove",
+  "name": "Clove",
+  "description": "Manage fast copy-on-write Git worktrees through Clove (clove.fast).",
+  "requirements": {
+    "paseo": ">=0.22.4"
+  }
+}

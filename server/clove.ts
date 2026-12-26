@@ -47,9 +47,12 @@ function buildCloveEnv(): Record<string, string> {
       parts.unshift(dir);
     }
   }
-  return {
-    PATH: parts.join(":"),
-  };
+  const env: Record<string, string> = {};
+  for (const [k, v] of Object.entries(process.env)) {
+    if (v !== undefined) env[k] = v;
+  }
+  env.PATH = parts.join(":");
+  return env;
 }
 
 function resolveCloveBin(): string {
@@ -81,7 +84,8 @@ async function isCloveInitialized(repoRoot: string, signal: AbortSignal): Promis
     const { stdout } = await runClove(["status", "-C", repoRoot, "--json"], signal);
     const parsed = JSON.parse(stdout) as CloveStatusJson;
     return parsed.golden !== null && parsed.backend !== null;
-  } catch {
+  } catch (err) {
+    console.error("[paseo-clove] clove status failed:", err);
     return false;
   }
 }
